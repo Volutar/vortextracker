@@ -14266,12 +14266,15 @@ begin
 
   if not IsPlaying or (PlayMode <> PMPlayModule) then
   begin
-    TSWindow[0].IsSinchronizing := True;
-    try
-      TSWindow[0].GoToTime(PosBegin + LineInts);
-    finally
-      TSWindow[0].IsSinchronizing := False;
-    end;
+    if TSWindow[0]<>nil then
+     begin
+      TSWindow[0].IsSinchronizing := True;
+      try
+        TSWindow[0].GoToTime(PosBegin + LineInts);
+      finally
+        TSWindow[0].IsSinchronizing := False;
+      end;
+     end;
     if TSWindow[1]<>nil then
     begin
       TSWindow[1].IsSinchronizing := True;
